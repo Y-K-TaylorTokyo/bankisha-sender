@@ -29,11 +29,11 @@
 ロックファイルのあるリポジトリの直下で、次の 2 行を実行します。
 
 ```bash
-git clone --depth 1 --branch v0.1.0 https://github.com/Y-K-TaylorTokyo/bankisha-sender.git ../bankisha-sender
-git -C ../bankisha-sender rev-parse HEAD
+git clone --depth 1 --branch v0.1.0 --no-checkout https://github.com/Y-K-TaylorTokyo/bankisha-sender.git ../bankisha-sender
+git -C ../bankisha-sender checkout --detach <番記者の画面に出る 40 字>
 ```
 
-2 行目が出す 40 字が、番記者の画面に出る番号と同じかを確かめてください。
+`<番記者の画面に出る 40 字>` は、番記者の画面の「準備のコマンド」の終わりに出る番号に替えてください。この説明の中の番号や、ほかの所で見た番号は使わないでください。`../bankisha-sender` のフォルダーがすでにある時は、消してから実行してください。誤りが出た時は、次へ進まずに、お問い合わせください。
 
 ファイルが壊れていないかは、SHA-256 で確かめられます。`dist` のフォルダーで実行してください。
 
@@ -43,7 +43,7 @@ git -C ../bankisha-sender rev-parse HEAD
 | Linux | `sha256sum -c secintel-sender.mjs.sha256` |
 | Windows（PowerShell） | `Get-FileHash -Algorithm SHA256 secintel-sender.mjs` の値を、`secintel-sender.mjs.sha256` の値と比べる |
 
-Windows で値が合わない時は、改行が置き替わっていないかを確かめてください。`git -c core.autocrlf=false clone …` で取り直すと、置き替わりません。
+Windows で値が合わない時は、改行が置き替わっていないかを確かめてください。`git clone -c core.autocrlf=false …` で取り直すと、置き替わりません。取り直す時は、先に `../bankisha-sender` のフォルダーを消してください。
 
 ## 命令
 
@@ -100,7 +100,7 @@ Windows で値が合わない時は、改行が置き替わっていないかを
 
 ## バージョンの読み方
 
-命令 `status` の 1 行目に、ツールの名前とバージョンが出ます。新しい版が出た時は、手元のフォルダーを取り直し、自動の実行の `uses:` の 40 字を替えてください。
+命令 `status` の 1 行目に、ツールの名前とバージョンが出ます。新しい版が出た時は、手元のフォルダーを消して、準備の 2 行で取り直し、自動の実行の `uses:` の 40 字を替えてください。
 
 ## 外の部品の使用条件
 
