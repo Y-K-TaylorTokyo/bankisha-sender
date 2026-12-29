@@ -1,0 +1,11 @@
+# The GitHub action: the same built file as the command. It reads the input `config` and sends.
+name: secintel-sender
+description: 番記者（システムごとの脆弱性レポート）へ、ライブラリの名前とバージョンを、署名して送ります。リポジトリの名前・ファイルのパス・コードは送りません。
+inputs:
+  config:
+    description: 設定のファイル（リポジトリの直下からのパス）
+    required: true
+    default: secintel.json
+runs:
+  using: node24
+  main: dist/secintel-sender.mjs

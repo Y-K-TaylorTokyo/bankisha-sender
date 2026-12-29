@@ -1,0 +1,29 @@
+# 番記者（システムごとの脆弱性レポート）へ送るための、自動の実行の見本です。お客様のリポジトリの .github/workflows/ へ置きます。
+# 送るのは、設定のファイル（secintel.json）に書いたロックファイルのライブラリの名前とバージョン、要素技術、サービスの名前です。
+# 送る中身のすべては、手元の命令 collect で、送る前に見られます。
+name: ライブラリの名前とバージョンを送る
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 日本時間の 5:30
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        # 後の手順へ、リポジトリを読むためのトークンを残しません。
+        with:
+          persist-credentials: false
+      # <コミットの番号> は、番記者の画面の「毎日 自動で送る」に出る 40 字に替えます。
+      - uses: Y-K-TaylorTokyo/bankisha-sender@<コミットの番号> # v0.1.0
+        with:
+          config: secintel.json
+        env:
+          # keygen で作った秘密の側。システムが 2 つ以上の時は、空白で区切って並べます。
+          SECINTEL_SIGNING_KEY: ${{ secrets.SECINTEL_SIGNING_KEY }}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "origin": "https://registry.example",
+  "systems": [
+    {
+      "name": "system-a",
+      "key_id": "00000000-0000-4000-8000-000000000000",
+      "public_key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "locks": ["package-lock.json", "backend/requirements.txt", "services/"],
+      "technologies": [{ "vendor": "postgresql", "product": "postgresql", "version": "17.2" }],
+      "services": ["vercel", "supabase", "stripe"]
+    }
+  ]
+}
